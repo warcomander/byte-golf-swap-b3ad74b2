@@ -9,5 +9,6 @@ const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
   const text = readFileSync(path, 'utf8');
-  writeFileSync(resolve(join('/output', basename(path).slice(0, -2) + 'out')), text.replace(/([^\n])([^\n])/ug, '$2$1'));
+  const out = resolve(join('/output', basename(path).slice(0, -2) + 'out'));
+  writeFileSync(out, text.replace(/([^\n])([^\n])/ug, '$2$1'));
 }
