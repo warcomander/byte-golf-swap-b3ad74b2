@@ -7,6 +7,7 @@ import process from 'node:process';
 
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
-  const path = resolve(join(INPUT, name));
-  writeFileSync(path.split('in').join('out'), readFileSync(path, 'utf8').replace(/([^\n])([^\n])/ug, '$2$1'));
+  const path = resolve(join(INPUT, name))
+  writeFileSync(path.split('in').join('out'), readFileSync(path, 'utf8')
+    .replace(/([^\n])([^\n])/ug, '$2$1'));
 }
